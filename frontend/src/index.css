@@ -1,0 +1,211 @@
+/* ---------------------------------------------------------------
+   LuxeRead design tokens.
+
+   The brief is a subscription business for magazine publishers, so
+   the palette borrows from the physical materials of that world
+   instead of a generic SaaS dashboard: uncoated black stock, a
+   parchment page laid on top of it, a proofreader's red pencil for
+   anything that needs attention, and a foil-stamp gold for the
+   premium subscriber tier. Numbers get a mono face, like a print run
+   spec sheet, so data reads as data rather than as prose.
+------------------------------------------------------------------ */
+
+:root {
+  --ink: #15161a;
+  --ink-soft: #1f2126;
+  --paper: #efe9db;
+  --paper-bright: #f8f4e9;
+  --rule: rgba(239, 233, 219, 0.14);
+  --rule-strong: rgba(239, 233, 219, 0.28);
+  --text-primary: #efe9db;
+  --text-muted: #a6a08f;
+  --text-on-paper: #2a2620;
+  --text-on-paper-muted: #6b6559;
+
+  --proof-red: #c8203a;
+  --proof-red-soft: rgba(200, 32, 58, 0.14);
+  --foil-gold: #b8964f;
+  --foil-gold-soft: rgba(184, 150, 79, 0.16);
+  --signal-green: #4c7a5e;
+  --signal-green-soft: rgba(76, 122, 94, 0.16);
+
+  --font-display: "Fraunces", "Iowan Old Style", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.28);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--ink);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--proof-red);
+  color: var(--paper-bright);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-soft);
+  border-radius: 6px;
+  border: 2px solid var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.u-rise-in {
+  animation: riseIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.u-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------
+   Shared page-level layout pieces, used across Dashboard/Subscribers/
+   Magazines so each page doesn't reinvent the intro block.
+------------------------------------------------------------------ */
+
+.page-intro {
+  margin-bottom: 28px;
+}
+
+.page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--proof-red);
+  margin-bottom: 10px;
+}
+
+.page-intro h1 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 40px);
+  color: var(--paper);
+  margin: 0 0 10px;
+}
+
+.page-intro p {
+  max-width: 620px;
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+
+.page-section {
+  margin-bottom: 24px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.page-loading {
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.callout-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.callout-icon {
+  color: var(--proof-red);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.callout-icon-secondary {
+  color: var(--foil-gold);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.callout-panel h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--paper);
+  margin: 0 0 6px;
+}
+
+.callout-panel p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin: 0;
+  max-width: 560px;
+}
+

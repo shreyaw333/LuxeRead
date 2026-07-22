@@ -1,0 +1,13 @@
+.data-source-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--signal-green);
+}
+
+.data-source-note.is-demo {
+  color: var(--foil-gold);
+}

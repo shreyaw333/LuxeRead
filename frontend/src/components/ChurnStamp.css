@@ -1,0 +1,28 @@
+.churn-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  padding: 3px 9px;
+  border-radius: 2px;
+  border: 1.5px solid currentColor;
+  white-space: nowrap;
+}
+
+.stamp-low {
+  color: var(--signal-green);
+  background: var(--signal-green-soft);
+}
+
+.stamp-watch {
+  color: var(--foil-gold);
+  background: var(--foil-gold-soft);
+}
+
+.stamp-high {
+  color: var(--proof-red);
+  background: var(--proof-red-soft);
+}

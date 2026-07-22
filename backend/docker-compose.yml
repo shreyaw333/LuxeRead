@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: luxeread-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: luxeread_dev
+      MYSQL_DATABASE: luxeread
+    ports:
+      - "3306:3306"
+    volumes:
+      - luxeread_data:/var/lib/mysql
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pluxeread_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: luxeread-api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: luxeread_dev
+      DB_NAME: luxeread
+      PORT: 4000
+    ports:
+      - "4000:4000"
+
+volumes:
+  luxeread_data:

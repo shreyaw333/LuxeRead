@@ -1,0 +1,75 @@
+.subscriber-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--ink);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  color: var(--text-muted);
+}
+
+.filter-search input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--paper);
+  font-size: 13px;
+  width: 180px;
+}
+
+.filter-search input::placeholder {
+  color: var(--text-muted);
+}
+
+.subscriber-filters select {
+  background: var(--ink);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  color: var(--paper);
+  font-size: 13px;
+  padding: 7px 10px;
+  outline: none;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 20px;
+  margin-top: 4px;
+  border-top: 1px solid var(--rule);
+}
+
+.pager button {
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  color: var(--paper);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.pager button:hover:not(:disabled) {
+  border-color: var(--proof-red);
+  color: var(--proof-red);
+}
+
+.pager button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pager span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
